@@ -5,7 +5,7 @@ de Arjun Maniyani, bajo licencia MIT. Arriba van los cambios de TodoVisor. Debaj
 como tal y sin retocar, queda el historial del proyecto original, porque el motor de
 visualización y casi todo lo que la app sabe abrir vienen de ahí.
 
-## 2.14 (2026-12-11)
+## Próxima versión\n\n- **Modo lector para PDF y Word**: texto refluido en una columna adaptable, con tamaño de letra\n  ajustable y fondos claro, sepia y oscuro. Los PDF escaneados siguen disponibles en el visor\n  original, ya que no contienen texto seleccionable para extraer.\n\n## 2.14 (2026-12-11)
 
 Primera versión pública de TodoVisor. El APK firmado está en
 [Releases](https://github.com/bsolutionrd/TodoVisor/releases/tag/v2.14).
