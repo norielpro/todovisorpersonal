@@ -1,6 +1,7 @@
 name: Build
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
@@ -100,8 +101,9 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: gander-debug-apk
+          name: todovisor-reader-mode-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+          retention-days: 7
 
       # Only on failure, and only the reports: the HTML test report says which
       # assertion went and with what, which a log tail does not.
