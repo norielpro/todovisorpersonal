@@ -2461,7 +2461,9 @@ function onCommand(msg) {
   /* The title bar's height and whereabouts, which app.js keeps for every page */
   if (vwBarSaid(msg)) return;
   var verb = msg.charAt(0);
-  if (verb === "q") {
+  if (verb === "r") {
+    if (window.vwReader) window.vwReader.open();
+  } else if (verb === "q") {
     var q = msg.slice(1);
     if (q === finding.query) return;
     finding.query = q;
