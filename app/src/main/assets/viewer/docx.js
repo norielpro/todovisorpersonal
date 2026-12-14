@@ -394,6 +394,7 @@ if (!vwWebViewTooOld("Word documents")) {
       vwFitHeight();
       vwPrintSizes(vwSheets());
       vwStatusDone();
+      if (window.vwReader) vwReader.attachWord(document.getElementById("container"));
       vwFollowPages();
       vwResume();
       vwReadContents();
