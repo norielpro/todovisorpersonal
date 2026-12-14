@@ -120,7 +120,7 @@
   }
 
   function attachWord(container) {
-    if (!container || container.querySelector(".vw-reader-launch")) return;
+    if (!container) return;
     openReader = function () {
       openPanel("Lectura de Word", function (target) {
         wordContent(container, target);
@@ -159,7 +159,7 @@
   }
 
   function attachPdf(pdf) {
-    if (!pdf || document.querySelector(".vw-reader-launch")) return;
+    if (!pdf) return;
     openReader = function () {
       openPanel("Lectura de PDF", function (target) {
         var status = element("p", "vw-reader-empty", "Extrayendo texto del PDF…");
