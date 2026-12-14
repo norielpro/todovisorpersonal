@@ -49,10 +49,7 @@
       theme.textContent = themes[themeIndex] === "light" ? "Claro" :
         themes[themeIndex] === "sepia" ? "Sepia" : "Oscuro";
     });
-    close.addEventListener("click", function () {
-      panel.remove();
-      current = null;
-    });
+    close.addEventListener("click", closePanel);
     actions.appendChild(smaller);
     actions.appendChild(larger);
     actions.appendChild(theme);
@@ -60,6 +57,13 @@
     bar.appendChild(name);
     bar.appendChild(actions);
     panel.appendChild(bar);
+  }
+
+  function closePanel() {
+    if (!current) return;
+    current.remove();
+    current = null;
+    vwTellApp("cover 0");
   }
 
   function openPanel(title, builder) {
@@ -74,6 +78,7 @@
     panel.appendChild(content);
     document.body.appendChild(panel);
     current = panel;
+    vwTellApp("cover 1");
     builder(content);
     panel.scrollTop = 0;
   }
@@ -211,6 +216,7 @@
   window.vwReader = {
     attachWord: attachWord,
     attachPdf: attachPdf,
-    open: function () { if (openReader) openReader(); else pendingOpen = true; }
+    open: function () { if (openReader) openReader(); else pendingOpen = true; },
+    close: closePanel
   };
 })();
