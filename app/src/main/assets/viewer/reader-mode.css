@@ -5,6 +5,9 @@
   z-index: 10000;
   inset: 0;
   overflow: auto;
+  box-sizing: border-box;
+  padding-top: var(--vw-top, 0px);
+  padding-bottom: var(--vw-foot-room, 0px);
   background: #fbfaf7;
   color: #242424;
   font-family: system-ui, sans-serif;
@@ -58,6 +61,8 @@
   word-break: normal;
 }
 .vw-reader-content p { margin: 0 0 1.05em; }
+.vw-reader-content p.vw-cont { text-indent: 0; margin-top: 0; }
+.vw-reader-content p.vw-tail { display: none; }
 .vw-reader-content h1, .vw-reader-content h2, .vw-reader-content h3,
 .vw-reader-content h4, .vw-reader-content h5, .vw-reader-content h6 {
   line-height: 1.25;
