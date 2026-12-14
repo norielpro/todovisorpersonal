@@ -7,6 +7,7 @@
   var themes = ["light", "sepia", "dark"];
   var themeIndex = 0;
   var openReader = null;
+  var pendingOpen = false;
 
   function element(tag, className, text) {
     var node = document.createElement(tag);
@@ -77,14 +78,6 @@
     panel.scrollTop = 0;
   }
 
-  function makeLaunchButton(onClick) {
-    var button = element("button", "vw-reader-launch", "Modo lector");
-    button.type = "button";
-    button.addEventListener("click", onClick);
-    document.body.appendChild(button);
-    return button;
-  }
-
   function wordContent(container, target) {
     var pages = container.querySelectorAll(".docx-wrapper > section.docx");
     var count = 0;
@@ -127,6 +120,7 @@
       openPanel("Lectura de Word", function (target) {
         wordContent(container, target);
       });
+      if (pendingOpen) { pendingOpen = false; openReader(); }
     };
   }
 
@@ -210,12 +204,13 @@
         }
         next();
       });
+      if (pendingOpen) { pendingOpen = false; openReader(); }
     };
   }
 
   window.vwReader = {
     attachWord: attachWord,
     attachPdf: attachPdf,
-    open: function () { if (openReader) openReader(); }
+    open: function () { if (openReader) openReader(); else pendingOpen = true; }
   };
 })();
