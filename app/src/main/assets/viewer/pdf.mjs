@@ -3041,6 +3041,7 @@ if (!vwPdfBlocked) {
     })
     .then(function () {
       vwStatusDone();
+      if (window.vwReader) vwReader.attachPdf(doc);
       if (doc.numPages > 1) observePages();
       /* Once, unprompted. Somebody who opens a document and reads the first page
          without scrolling still has to be told how long it is, and the jump-to-page
