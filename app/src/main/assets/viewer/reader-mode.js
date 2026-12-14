@@ -6,6 +6,7 @@
   var fontSize = 18;
   var themes = ["light", "sepia", "dark"];
   var themeIndex = 0;
+  var openReader = null;
 
   function element(tag, className, text) {
     var node = document.createElement(tag);
@@ -122,11 +123,11 @@
 
   function attachWord(container) {
     if (!container || container.querySelector(".vw-reader-launch")) return;
-    makeLaunchButton(function () {
+    openReader = function () {
       openPanel("Lectura de Word", function (target) {
         wordContent(container, target);
       });
-    });
+    };
   }
 
   function pdfPageText(page) {
@@ -160,7 +161,7 @@
 
   function attachPdf(pdf) {
     if (!pdf || document.querySelector(".vw-reader-launch")) return;
-    makeLaunchButton(function () {
+    openReader = function () {
       openPanel("Lectura de PDF", function (target) {
         var status = element("p", "vw-reader-empty", "Extrayendo texto del PDF…");
         target.appendChild(status);
@@ -209,11 +210,12 @@
         }
         next();
       });
-    });
+    };
   }
 
   window.vwReader = {
     attachWord: attachWord,
-    attachPdf: attachPdf
+    attachPdf: attachPdf,
+    open: function () { if (openReader) openReader(); }
   };
 })();
