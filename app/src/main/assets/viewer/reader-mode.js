@@ -120,8 +120,8 @@
       openPanel("Lectura de Word", function (target) {
         wordContent(container, target);
       });
-      if (pendingOpen) { pendingOpen = false; openReader(); }
     };
+    if (pendingOpen) { pendingOpen = false; openReader(); }
   }
 
   function pdfPageText(page) {
@@ -204,8 +204,8 @@
         }
         next();
       });
-      if (pendingOpen) { pendingOpen = false; openReader(); }
     };
+    if (pendingOpen) { pendingOpen = false; openReader(); }
   }
 
   window.vwReader = {
