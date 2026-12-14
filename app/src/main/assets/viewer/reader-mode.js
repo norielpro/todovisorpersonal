@@ -90,10 +90,10 @@
       var articles = page.querySelectorAll(":scope > article");
       articles.forEach(function (article) {
         var clone = article.cloneNode(true);
-        clone.querySelectorAll("script, style, iframe, footer").forEach(function (node) {
+        clone.querySelectorAll("script, style, iframe, footer, p.vw-tail").forEach(function (node) {
           node.remove();
         });
-        clone.querySelectorAll("*").forEach(function (node) {
+        [clone].concat([].slice.call(clone.querySelectorAll("*"))).forEach(function (node) {
           node.removeAttribute("id");
           node.style.removeProperty("position");
           node.style.removeProperty("left");
@@ -106,9 +106,7 @@
           node.style.removeProperty("page-break-before");
           node.style.removeProperty("page-break-after");
         });
-        clone.querySelectorAll("p.vw-tail, p.vw-cont").forEach(function (node) {
-          node.classList.remove("vw-tail", "vw-cont");
-        });
+
         target.appendChild(clone);
         count += 1;
       });
