@@ -78,6 +78,7 @@ open class ViewerActivity : AppCompatActivity() {
         private val DOCUMENT_ONLY_ACTIONS = listOf(
             R.id.action_search, R.id.action_night_mode, R.id.action_print,
             R.id.action_go_to_page, R.id.action_contents, R.id.action_text_size,
+            R.id.action_reader_mode,
         )
 
         const val EXTRA_PATH = "path"
