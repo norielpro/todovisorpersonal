@@ -19,6 +19,7 @@
   function paragraphFromText(text) {
     var p = element("p");
     p.textContent = text;
+    p.dir = "auto";
     return p;
   }
 
@@ -167,7 +168,7 @@
         function next() {
           if (pageNumber > pdf.numPages) {
             status.remove();
-            if (totalChars < 40) {
+            if (totalChars === 0) {
               target.appendChild(element("p", "vw-reader-empty",
                 "Este PDF no contiene texto seleccionable. Puede ser un documento escaneado o estar formado por imágenes. El visor normal conserva sus páginas originales."));
               return;
