@@ -2463,6 +2463,8 @@ function onCommand(msg) {
   var verb = msg.charAt(0);
   if (verb === "r") {
     if (window.vwReader) window.vwReader.open();
+  } else if (verb === "x") {
+    if (window.vwReader) window.vwReader.close();
   } else if (verb === "q") {
     var q = msg.slice(1);
     if (q === finding.query) return;
