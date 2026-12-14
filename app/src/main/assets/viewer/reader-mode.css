@@ -81,19 +81,4 @@
   opacity: .65;
 }
 .vw-reader-empty { padding: 1em; border: 1px solid rgba(127,127,127,.4); border-radius: .5em; }
-.vw-reader-launch {
-  position: fixed;
-  z-index: 9998;
-  right: calc(14px * var(--vw-zoom, 2.75));
-  bottom: calc(18px * var(--vw-zoom, 2.75));
-  min-height: calc(48px * var(--vw-zoom, 2.75));
-  padding: 0 calc(16px * var(--vw-zoom, 2.75));
-  border: 0;
-  border-radius: calc(24px * var(--vw-zoom, 2.75));
-  background: #1d3e63;
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(0,0,0,.25);
-  font: inherit;
-  font-size: calc(14px * var(--vw-zoom, 2.75));
-}
 .vw-reader-loading { opacity: .7; }
