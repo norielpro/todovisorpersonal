@@ -3,7 +3,7 @@ name: Build
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'feature/reader-mode-pdf-word']
   pull_request:
 
 # Reading the repo is all either job does, so a compromised step can't write to it
