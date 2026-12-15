@@ -2461,7 +2461,11 @@ function onCommand(msg) {
   /* The title bar's height and whereabouts, which app.js keeps for every page */
   if (vwBarSaid(msg)) return;
   var verb = msg.charAt(0);
-  if (verb === "q") {
+  if (verb === "r") {
+    if (window.vwReader) window.vwReader.open();
+  } else if (verb === "x") {
+    if (window.vwReader) window.vwReader.close();
+  } else if (verb === "q") {
     var q = msg.slice(1);
     if (q === finding.query) return;
     finding.query = q;
@@ -3041,6 +3045,7 @@ if (!vwPdfBlocked) {
     })
     .then(function () {
       vwStatusDone();
+      if (window.vwReader) vwReader.attachPdf(doc);
       if (doc.numPages > 1) observePages();
       /* Once, unprompted. Somebody who opens a document and reads the first page
          without scrolling still has to be told how long it is, and the jump-to-page

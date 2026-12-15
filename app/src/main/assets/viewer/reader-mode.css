@@ -1,0 +1,89 @@
+/* Reflowed reading mode shared by PDF and Word. All dimensions use the viewer's
+   zoom token so controls remain finger-sized on its 980px WebView layout. */
+.vw-reader {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  overflow: auto;
+  box-sizing: border-box;
+  padding-top: var(--vw-top, 0px);
+  padding-bottom: var(--vw-foot-room, 0px);
+  background: #fbfaf7;
+  color: #242424;
+  font-family: system-ui, sans-serif;
+  font-size: calc(18px * var(--vw-zoom, 2.75));
+  line-height: 1.65;
+  -webkit-text-size-adjust: none;
+  overscroll-behavior: contain;
+}
+.vw-reader[data-theme="sepia"] { background: #f3ead8; color: #3e3427; }
+.vw-reader[data-theme="dark"] { background: #17191c; color: #e6e3dc; }
+.vw-reader-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(8px * var(--vw-zoom, 2.75));
+  padding: calc(8px * var(--vw-zoom, 2.75)) calc(12px * var(--vw-zoom, 2.75));
+  background: inherit;
+  border-bottom: 1px solid currentColor;
+  border-color: rgba(127,127,127,.35);
+}
+.vw-reader-actions { display: flex; align-items: center; gap: calc(6px * var(--vw-zoom, 2.75)); }
+.vw-reader button {
+  min-width: calc(44px * var(--vw-zoom, 2.75));
+  min-height: calc(44px * var(--vw-zoom, 2.75));
+  padding: 0 calc(10px * var(--vw-zoom, 2.75));
+  border: 1px solid rgba(127,127,127,.45);
+  border-radius: calc(8px * var(--vw-zoom, 2.75));
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: calc(14px * var(--vw-zoom, 2.75));
+}
+.vw-reader button:focus-visible { outline: 3px solid #4d8bd6; outline-offset: 2px; }
+.vw-reader-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: calc(14px * var(--vw-zoom, 2.75));
+  font-weight: 600;
+}
+.vw-reader-content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(900px * var(--vw-zoom, 2.75));
+  margin: 0 auto;
+  padding: calc(22px * var(--vw-zoom, 2.75)) calc(24px * var(--vw-zoom, 2.75)) calc(60px * var(--vw-zoom, 2.75));
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.vw-reader-content p { margin: 0 0 1.05em; }
+.vw-reader-content p.vw-cont { text-indent: 0; margin-top: 0; }
+.vw-reader-content p.vw-tail { display: none; }
+.vw-reader-content h1, .vw-reader-content h2, .vw-reader-content h3,
+.vw-reader-content h4, .vw-reader-content h5, .vw-reader-content h6 {
+  line-height: 1.25;
+  margin: 1.35em 0 .55em;
+  font-weight: 700;
+}
+.vw-reader-content h1 { font-size: 1.55em; }
+.vw-reader-content h2 { font-size: 1.35em; }
+.vw-reader-content h3 { font-size: 1.15em; }
+.vw-reader-content ul, .vw-reader-content ol { padding-left: 1.5em; margin: .5em 0 1em; }
+.vw-reader-content li { margin: .25em 0; }
+.vw-reader-content img { max-width: 100%; height: auto; }
+.vw-reader-content table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.vw-reader-content td, .vw-reader-content th { padding: .35em .5em; border: 1px solid rgba(127,127,127,.4); }
+.vw-reader-page { margin: 0 0 1.5em; }
+.vw-reader-page-label {
+  margin: 1.8em 0 .7em;
+  padding-bottom: .3em;
+  border-bottom: 1px solid rgba(127,127,127,.35);
+  font-size: .78em;
+  opacity: .65;
+}
+.vw-reader-empty { padding: 1em; border: 1px solid rgba(127,127,127,.4); border-radius: .5em; }
+.vw-reader-loading { opacity: .7; }

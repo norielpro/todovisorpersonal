@@ -66,6 +66,9 @@ abren con un permiso puntual del sistema, también sin permiso de almacenamiento
   filtrar por tipo. Desde un archivo abierto pasas al siguiente o al anterior de la carpeta.
 - **Visor**: un toque oculta las barras para leer en pantalla completa. Puedes bloquear la
   rotación y ver los detalles del archivo.
+- **Modo lector para PDF y Word**: reorganiza el texto en una columna continua para leer en
+  pantallas pequeñas, con controles de tamaño de letra y fondos claro, sepia y oscuro. Los PDF
+  escaneados conservan el visor de páginas original.
 - **Archivos desconocidos**: si un archivo no tiene un formato reconocido, TodoVisor ofrece
   abrirlo como texto plano.
 - **Búsqueda dentro del documento** en PDF, Word, OpenDocument, RTF, EPUB, hojas, diapositivas,

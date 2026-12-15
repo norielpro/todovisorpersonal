@@ -30,6 +30,9 @@ internal object PortCommand {
 
     fun clear() = "c"
 
+    /** Open the reflowed reader for a PDF or Word document. */
+    fun readerMode() = "r"
+
     /** Go to a page, one based. Bounds are checked again inside the page. */
     fun goToPage(n: Int) = "g$n"
 

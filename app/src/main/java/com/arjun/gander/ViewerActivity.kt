@@ -78,6 +78,7 @@ open class ViewerActivity : AppCompatActivity() {
         private val DOCUMENT_ONLY_ACTIONS = listOf(
             R.id.action_search, R.id.action_night_mode, R.id.action_print,
             R.id.action_go_to_page, R.id.action_contents, R.id.action_text_size,
+            R.id.action_reader_mode,
         )
 
         const val EXTRA_PATH = "path"
@@ -569,6 +570,7 @@ open class ViewerActivity : AppCompatActivity() {
         mime: String?
     ) {
         setUpNightMode(toolbar, kind)
+        setUpReaderMode(toolbar, kind)
         readout.goToPageItem = toolbar.menu.findItem(R.id.action_go_to_page).apply {
             setOnMenuItemClickListener { readout.askForPage(); true }
         }
@@ -636,7 +638,7 @@ open class ViewerActivity : AppCompatActivity() {
         requestedOrientation = if (!rotationLocked) {
             ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
         } else {
-            when (display.rotation) {
+            when (window.decorView.display?.rotation ?: Surface.ROTATION_0) {
                 Surface.ROTATION_90 -> ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
                 Surface.ROTATION_180 -> ActivityInfo.SCREEN_ORIENTATION_REVERSE_PORTRAIT
                 Surface.ROTATION_270 -> ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE
@@ -719,6 +721,26 @@ open class ViewerActivity : AppCompatActivity() {
             nightChrome.show(on)
             if (channel.isOpen) loadedNight = on
             channel.tell(PortCommand.nightMode(on))
+            true
+        }
+    }
+
+    /** Opens the reflowed text view for PDFs and DOCX files. */
+    private fun setUpReaderMode(toolbar: MaterialToolbar, kind: FileKind) {
+        val item = toolbar.menu.findItem(R.id.action_reader_mode)
+        val supported = kind == FileKind.PDF || kind == FileKind.DOCX
+        val blocked = webView == null || underFloorCard || !PageChannel.handedTo(kind, pageSearches)
+        if (!supported || blocked) {
+            item.isVisible = false
+            return
+        }
+        item.isVisible = true
+        item.setOnMenuItemClickListener {
+            if (channel.isOpen) {
+                channel.tell(PortCommand.readerMode())
+            } else {
+                readerModePending = true
+            }
             true
         }
     }
@@ -928,6 +950,9 @@ open class ViewerActivity : AppCompatActivity() {
      */
     private var loadedNight = false
 
+    /** A reader-mode request made before the WebView channel is ready. */
+    private var readerModePending = false
+
     /**
      * Back while a book's page has something for it to do first: the place the reader was at
      * before a link took them to a note. And while a sheet has a cell selected, whose bar Back puts away before it leaves.
@@ -998,6 +1023,11 @@ open class ViewerActivity : AppCompatActivity() {
         if (Settings.night(this) != loadedNight) {
             loadedNight = Settings.night(this)
             channel.tell(PortCommand.nightMode(loadedNight))
+        }
+        // A reader-mode tap made before the channel existed.
+        if (readerModePending) {
+            readerModePending = false
+            channel.tell(PortCommand.readerMode())
         }
         // And the title bar as it is now, which may not be as the URL had it
         documentChrome?.replay()
@@ -1508,6 +1538,7 @@ open class ViewerActivity : AppCompatActivity() {
         val goneMenu = goneBar.menu
         goneMenu.findItem(R.id.action_search)?.isVisible = false
         goneMenu.findItem(R.id.action_night_mode)?.isVisible = false
+        goneMenu.findItem(R.id.action_reader_mode)?.isVisible = false
         // And Print, which has no document to print until Reload brings it back
         goneMenu.findItem(R.id.action_print)?.isVisible = false
         // And Delete, whose photos were in the page that has gone, with the picking of several

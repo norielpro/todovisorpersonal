@@ -142,6 +142,7 @@
     <string name="contents_page_spoken">Page %1$d</string>
     <string name="contents_here">You are here</string>
     <string name="text_size">Text size</string>
+    <string name="reader_mode">Reader mode</string>
     <!-- The two buttons show a small and a large letter. A screen reader says these. -->
     <string name="text_smaller">Smaller text</string>
     <string name="text_larger">Larger text</string>

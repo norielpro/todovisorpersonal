@@ -3,7 +3,7 @@ name: Build
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'feature/reader-mode-pdf-word']
   pull_request:
 
 # Reading the repo is all either job does, so a compromised step can't write to it
@@ -101,8 +101,9 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: gander-debug-apk
+          name: todovisor-reader-mode-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+          retention-days: 7
 
       # Only on failure, and only the reports: the HTML test report says which
       # assertion went and with what, which a log tail does not.

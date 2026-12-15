@@ -24,6 +24,11 @@
          waits for something searchable. It is also the route a screen reader takes to
          this, since the pill it sits beside can be faded out. -->
     <item
+        android:id="@+id/action_reader_mode"
+        android:title="@string/reader_mode"
+        android:visible="false"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_go_to_page"
         android:title="@string/go_to_page"
         android:visible="false"

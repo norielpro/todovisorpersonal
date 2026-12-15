@@ -91,6 +91,7 @@
     <string name="contents_page_spoken">Página %1$d</string>
     <string name="contents_here">Estás aquí</string>
     <string name="text_size">Tamaño del texto</string>
+    <string name="reader_mode">Modo de lectura</string>
     <string name="text_smaller">Texto más pequeño</string>
     <string name="text_larger">Texto más grande</string>
     <string name="text_size_spoken">Tamaño del texto %1$d%%</string>
