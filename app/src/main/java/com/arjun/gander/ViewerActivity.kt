@@ -638,7 +638,7 @@ open class ViewerActivity : AppCompatActivity() {
         requestedOrientation = if (!rotationLocked) {
             ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
         } else {
-            when (display.rotation) {
+            when (windowManager.defaultDisplay.rotation) {
                 Surface.ROTATION_90 -> ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
                 Surface.ROTATION_180 -> ActivityInfo.SCREEN_ORIENTATION_REVERSE_PORTRAIT
                 Surface.ROTATION_270 -> ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE
